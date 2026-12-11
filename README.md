@@ -7,7 +7,7 @@ A workflow-driven task tracker built with **Django** and **Django REST Framework
 The project separates core business logic from framework and database details. Dependencies point strictly inward:
 
 - `src/taskflow/domain/` — Pure Python domain layer: Entities, Value Objects, Domain Events, Exceptions, and Repository interfaces. No Django dependencies.
-- `src/taskflow/application/` — Use Cases / Service Layer and DTOs. This package is currently a placeholder; the implemented use cases have not been added yet.
+- `src/taskflow/application/` — Application commands, DTOs, and use cases. Currently includes `CreateTaskCommand`, `TaskDTO`, and `CreateTaskUseCase`.
 - `src/taskflow/infrastructure/` — Django ORM models, migrations, and concrete Repository implementations.
 - `src/taskflow/interfaces/` — HTTP API package. The DRF schemas and views are currently placeholders, and no API routes are registered in `config/urls.py`; `/admin/` is the only configured URL.
 
