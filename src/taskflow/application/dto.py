@@ -35,3 +35,21 @@ class TaskDTO:
             created_at=task.created_at,
             updated_at=task.updated_at,
         )
+
+
+@dataclass(frozen=True)
+class ChangeTaskStatusCommand:
+    task_id: UUID
+    new_status: str
+
+
+@dataclass(frozen=True)
+class AssignTaskCommand:
+    task_id: UUID
+    assignee_id: str
+
+
+@dataclass(frozen=True)
+class ListTasksQuery:
+    status: str | None = None
+    assignee_id: str | None = None
