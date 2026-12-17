@@ -13,12 +13,14 @@ def repo() -> InMemoryTaskRepository:
 
 def test_create_task_success(repo):
     use_case = CreateTaskUseCase(repo)
-    dto = use_case.execute(CreateTaskCommand(
-        title="  Launch MVP  ",
-        description="First release",
-        priority="high",
-        assignee_id=7,
-    ))
+    dto = use_case.execute(
+        CreateTaskCommand(
+            title="  Launch MVP  ",
+            description="First release",
+            priority="high",
+            assignee_id=7,
+        ),
+    )
     assert dto.title == "Launch MVP"
     assert dto.status == "todo"
     assert dto.priority == "high"
@@ -27,17 +29,16 @@ def test_create_task_success(repo):
     assert saved is not None
     assert saved.pull_events() == []
 
+
 def test_create_task_invalid_title_does_not_save(repo):
     use_case = CreateTaskUseCase(repo)
     with pytest.raises(DomainValidationError):
         use_case.execute(CreateTaskCommand(title="ab"))
     assert repo.list_all() == []
 
+
 def test_create_invalid_priority_does_not_save(repo):
     use_case = CreateTaskUseCase(repo)
     with pytest.raises(DomainValidationError):
         use_case.execute(CreateTaskCommand(title="Launch MVP", priority="urgent"))
     assert repo.list_all() == []
-
-
-
